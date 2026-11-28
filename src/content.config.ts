@@ -19,24 +19,6 @@ const projectsCollection = defineCollection({
   }),
 });
 
-const wikiCollection = defineCollection({
-  loader: glob({ pattern: ['**/*.md', '!**/_*.md'], base: './src/content/wiki' }),
-  schema: z.object({
-    title: z.string(),
-    project: z.string(),
-    repoUrl: z.url(),
-    summary: z.string(),
-    publishedAt: z.string(),
-    updatedAt: z.string().optional(),
-    aiAssisted: z.boolean().default(true),
-    stack: z.array(z.string()),
-    status: z.enum(['complete', 'in-progress', 'archived']).default('complete'),
-    order: z.number().default(99),
-    projectSlug: z.string().optional(),
-  }),
-});
-
 export const collections = {
   projects: projectsCollection,
-  wiki: wikiCollection,
 };

@@ -8,13 +8,9 @@ export const GET: APIRoute = async ({ site }) => {
   }
 
   const projects = await getCollection('projects');
-  const wikiEntries = await getCollection('wiki');
   const paths = [
     withBase('/'),
-    withBase('/wiki'),
-    withBase('/vault'),
     ...projects.map((project) => withBase(`/projects/${project.id}`)),
-    ...wikiEntries.map((entry) => withBase(`/wiki/${entry.id}`)),
   ];
   const entries = paths
     .map((path) => `  <url><loc>${new URL(path, site).href}</loc></url>`)
