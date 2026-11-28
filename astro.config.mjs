@@ -1,10 +1,13 @@
-
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 
+const site = process.env.ASTRO_SITE ?? 'https://ur1el0.github.io';
+const base = process.env.ASTRO_BASE ?? '/Portfolio-v2';
+
 // https://astro.build/config
 export default defineConfig({
-    site: 'https://roosc-zano.vercel.app',
-    output: 'static',
-    integrations: [tailwind()],
+  site,
+  base,
+  output: 'static',
+  integrations: [tailwind()],
 });
