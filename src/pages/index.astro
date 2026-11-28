@@ -9,7 +9,9 @@ import { withBase } from '../lib/url';
 
 const projects = await getCollection('projects');
 const sortedProjects = projects.sort((a, b) => a.data.order - b.data.order);
-const wikiEntries = (await getCollection('wiki')).sort((a, b) => a.data.order - b.data.order);
+const wikiEntries = (await getCollection('wiki'))
+  .filter((entry) => !entry.data.projectSlug)
+  .sort((a, b) => a.data.order - b.data.order);
 
 const awardsAndParticipations = [
   {
@@ -246,7 +248,7 @@ const credentialGroups = [
               Public Build Logs &amp; Design Decisions
             </h3>
             <p class="text-sm leading-relaxed text-slate-400">
-              Detailed step-by-step notes on how I design, test, and validate my <strong class="font-medium text-slate-200">public</strong> AI-assisted projects. Private repositories are gated in the Private Vault.
+              Notes on how I build, design, and test my <strong class="font-medium text-slate-200">public</strong> AI-assisted projects. Private projects are kept in the Private Vault — ask for access if you'd like to see them.
             </p>
           </div>
 
@@ -259,7 +261,12 @@ const credentialGroups = [
                 >
                   <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500">
                     <span>{entry.data.project} · {entry.data.publishedAt}</span>
-                    <span class="text-accent-cyan">{entry.data.status}</span>
+                    <div class="flex items-center gap-2">
+                      {entry.data.aiAssisted && (
+                        <span class="text-accent-emerald">AI-Assisted</span>
+                      )}
+                      <span class="text-accent-cyan">{entry.data.status}</span>
+                    </div>
                   </div>
                   <h4 class="mt-2 text-base font-bold text-slate-100 group-hover:text-accent-cyan transition-colors">
                     {entry.data.title}

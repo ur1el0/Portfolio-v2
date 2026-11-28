@@ -32,6 +32,7 @@ const wikiCollection = defineCollection({
     stack: z.array(z.string()),
     status: z.enum(['complete', 'in-progress', 'archived']).default('complete'),
     order: z.number().default(99),
+    projectSlug: z.string().optional(),
   }),
 });
 

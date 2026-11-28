@@ -30,7 +30,8 @@ I wanted a single place on GitHub (`ur1el0.github.io`) to document my **public**
 1. **GitHub Pages Base Path Configuration:** Updated `astro.config.mjs` with `ASTRO_SITE` (`https://ur1el0.github.io`) and `ASTRO_BASE` (`/Portfolio-v2`), plus a `withBase()` helper in `src/lib/url.ts` so all routes and `/assets/*` paths resolve cleanly both locally and on GitHub Pages.
 2. **GitHub Actions Deployment:** Added `.github/workflows/deploy.yml` to build the static bundle and publish via `actions/deploy-pages@v4` on pushes to `main`.
 3. **Telemetry Guard:** Updated `src/scripts/telemetry.ts` to skip `/api/notify` calls when running on `github.io` static hosting so visitors never hit 404 console errors.
-4. **Wiki & Private Vault Routes:** Added `/wiki`, `/wiki/[slug]`, and `/vault` with multi-select project checkboxes and pre-filled `mailto:` / GitHub Issue access requests.
+4. **Wiki & Private Vault Routes:** Added `/wiki`, `/wiki/[slug]`, and `/vault` with multi-select project checkboxes and direct access requests.
+5. **AI-Assisted & Agentic Workflow:** Built using an agentic development workflow (Google Antigravity & OpenAI Codex) with human architectural direction, diff review, and build verification.
 
 ## Testing & Verification
 

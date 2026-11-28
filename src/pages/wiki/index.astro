@@ -41,9 +41,16 @@ const entries = (await getCollection('wiki')).sort((a, b) => a.data.order - b.da
           >
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500">
               <span>{entry.data.project} · {entry.data.publishedAt}</span>
-              <span class="rounded-full border border-border-subtle/30 px-2.5 py-0.5 text-[11px] uppercase tracking-wider text-accent-cyan">
-                {entry.data.status}
-              </span>
+              <div class="flex items-center gap-2">
+                {entry.data.aiAssisted && (
+                  <span class="rounded-full border border-accent-emerald/30 bg-accent-emerald/10 px-2.5 py-0.5 text-[11px] font-medium text-accent-emerald">
+                    AI-Assisted
+                  </span>
+                )}
+                <span class="rounded-full border border-border-subtle/30 px-2.5 py-0.5 text-[11px] uppercase tracking-wider text-accent-cyan">
+                  {entry.data.status}
+                </span>
+              </div>
             </div>
             <h2 class="mt-2.5 text-xl font-bold text-slate-100 group-hover:text-accent-cyan transition-colors">
               {entry.data.title}
