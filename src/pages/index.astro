@@ -5,9 +5,11 @@ import ProjectCard from '../components/ProjectCard.astro';
 import SkillBadge from '../components/SkillBadge.astro';
 import Footer from '../components/Footer.astro';
 import { getCollection } from 'astro:content';
+import { withBase } from '../lib/url';
 
 const projects = await getCollection('projects');
 const sortedProjects = projects.sort((a, b) => a.data.order - b.data.order);
+const wikiEntries = (await getCollection('wiki')).sort((a, b) => a.data.order - b.data.order);
 
 const awardsAndParticipations = [
   {
@@ -215,7 +217,7 @@ const credentialGroups = [
                           class="text-xs font-mono text-accent-cyan underline underline-offset-2 hover:text-accent-cyan/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan"
                           type="button"
                           data-credential-preview
-                          data-preview-src={item.fileHref}
+                          data-preview-src={withBase(item.fileHref)}
                           data-preview-type={item.previewType}
                           data-preview-title={item.title}
                           aria-haspopup="dialog"
@@ -229,6 +231,63 @@ const credentialGroups = [
               </ul>
             </div>
           ))}
+        </div>
+      </section>
+
+      <!-- Engineering Wiki -->
+      <section id="wiki" class="mb-16 scroll-mt-16 md:mb-24 lg:mb-32 lg:scroll-mt-24" aria-label="Engineering Wiki">
+        <div class="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-bg-dark/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-0 lg:w-auto lg:opacity-0">
+          <h2 class="text-sm font-mono font-bold uppercase tracking-widest text-slate-200">Engineering Wiki</h2>
+        </div>
+
+        <div class="space-y-6">
+          <div class="space-y-3">
+            <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-accent-cyan">
+              Public Build Logs &amp; Design Decisions
+            </h3>
+            <p class="text-sm leading-relaxed text-slate-400">
+              Detailed step-by-step notes on how I design, test, and validate my <strong class="font-medium text-slate-200">public</strong> AI-assisted projects. Private repositories are gated in the Private Vault.
+            </p>
+          </div>
+
+          <ul class="space-y-4">
+            {wikiEntries.slice(0, 4).map((entry) => (
+              <li>
+                <a
+                  href={withBase(`/wiki/${entry.id}`)}
+                  class="group block rounded-xl border border-border-subtle/20 bg-bg-surface/30 p-5 transition hover:border-accent-cyan/40 hover:bg-bg-surface/50"
+                >
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500">
+                    <span>{entry.data.project} · {entry.data.publishedAt}</span>
+                    <span class="text-accent-cyan">{entry.data.status}</span>
+                  </div>
+                  <h4 class="mt-2 text-base font-bold text-slate-100 group-hover:text-accent-cyan transition-colors">
+                    {entry.data.title}
+                  </h4>
+                  <p class="mt-1.5 text-sm leading-relaxed text-slate-400">
+                    {entry.data.summary}
+                  </p>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href={withBase('/wiki')}
+              class="inline-flex items-center gap-2 rounded-lg border border-accent-cyan/30 bg-accent-cyan/10 px-4 py-2 font-mono text-xs font-medium text-accent-cyan hover:bg-accent-cyan/20 transition"
+            >
+              <span>Browse Engineering Wiki</span>
+              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+            <a
+              href={withBase('/vault')}
+              class="inline-flex items-center gap-2 rounded-lg border border-border-subtle/30 bg-bg-surface/40 px-4 py-2 font-mono text-xs font-medium text-slate-300 hover:border-accent-cyan/40 hover:text-accent-cyan transition"
+            >
+              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              <span>Private Vault (Request Access)</span>
+            </a>
+          </div>
         </div>
       </section>
 
