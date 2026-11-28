@@ -1,0 +1,332 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+import { withBase } from '../lib/url';
+
+const privateProjects = [
+  {
+    id: 'Sac',
+    name: 'Sac',
+    language: 'Python',
+    summary: 'Deterministic chess game review and turning-point analysis tool. Validates PGN records and surfaces key evaluation swings.',
+  },
+  {
+    id: 'collectors-marketplace-sniper',
+    name: 'collectors-marketplace-sniper',
+    language: 'Python',
+    summary: 'Local-first collector marketplace watcher that polls public feeds and filters listings by custom rules. Deduplicates matches in SQLite before sending alerts.',
+  },
+  {
+    id: 'ai-cliche-highlighter',
+    name: 'ai-cliche-highlighter',
+    language: 'JavaScript',
+    summary: 'Lightweight Manifest V3 browser extension that highlights overused AI and corporate cliches in editable fields. Offers one-click plain-language replacements.',
+  },
+  {
+    id: 'data-processing-api',
+    name: 'data-processing-api',
+    language: 'Python',
+    summary: 'Backend service for validating, cleaning, and normalizing structured datasets. Built to keep repetitive ingestion pipelines predictable.',
+  },
+  {
+    id: 'shopify-inventory-alerts',
+    name: 'shopify-inventory-alerts',
+    language: 'TypeScript',
+    summary: 'Automated inventory threshold monitor for storefront operations. Flags low-stock items early so restocks can be planned ahead of time.',
+  },
+  {
+    id: 'browser-productivity-extension',
+    name: 'browser-productivity-extension',
+    language: 'TypeScript',
+    summary: 'Browser extension designed to reduce tab clutter during research sessions. Keeps active workspaces lightweight and easy to resume.',
+  },
+  {
+    id: 'csv-cleaner-pro',
+    name: 'csv-cleaner-pro',
+    language: 'Python',
+    summary: 'Utility for sanitizing malformed CSV exports and normalizing inconsistent columns. Catches encoding and delimiter edge cases before import.',
+  },
+  {
+    id: 'website-change-monitor',
+    name: 'website-change-monitor',
+    language: 'TypeScript',
+    summary: 'Scheduled page-diff monitor that tracks meaningful content updates across target pages. Filters out noisy layout shifts to reduce false alerts.',
+  },
+  {
+    id: 'business-automation-kit',
+    name: 'business-automation-kit',
+    language: 'JavaScript',
+    summary: 'Set of small workflow scripts that automate repetitive operational and reporting tasks. Built to replace manual copy-paste routines.',
+  },
+  {
+    id: 'pdf-to-docx',
+    name: 'pdf-to-docx',
+    language: 'TypeScript',
+    summary: 'Document conversion utility focused on turning PDF files into editable Word documents while preserving basic structure.',
+  },
+];
+---
+
+<BaseLayout
+  title="Private Vault | Roosc Zaño"
+  description="Request access to private repositories and internal engineering build logs."
+>
+  <div class="mx-auto max-w-4xl py-12 lg:py-20">
+    <div class="mb-10 flex flex-wrap items-center justify-between gap-4">
+      <a href={withBase('/#wiki')} class="group inline-flex items-center gap-2 font-mono text-xs font-semibold text-accent-cyan hover:underline">
+        <svg class="h-4 w-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        Back to Portfolio
+      </a>
+      <a href={withBase('/wiki')} class="font-mono text-xs text-slate-400 hover:text-accent-cyan transition-colors">
+        Public Engineering Wiki
+      </a>
+    </div>
+
+    <header class="mb-10 border-b border-border-subtle/20 pb-8">
+      <div class="inline-flex items-center gap-2 rounded-full border border-border-subtle/30 bg-bg-surface/40 px-3 py-1 font-mono text-xs text-slate-300 mb-4">
+        <svg class="h-3.5 w-3.5 text-accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        <span>Gated Repositories</span>
+      </div>
+      <h1 class="text-3xl font-bold tracking-tight text-slate-100 sm:text-4xl">
+        Private Vault
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-400">
+        My public wiki covers open-source repositories only. The projects below live in private repositories—select any combination (or all) to request read access or a private walkthrough.
+      </p>
+    </header>
+
+    <!-- Selection Toolbar -->
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border-subtle/20 bg-bg-surface/30 px-4 py-3">
+      <div class="flex items-center gap-3">
+        <button
+          id="select-all-btn"
+          type="button"
+          class="rounded-md border border-accent-cyan/30 bg-accent-cyan/10 px-3 py-1.5 font-mono text-xs font-medium text-accent-cyan hover:bg-accent-cyan/20 transition cursor-pointer"
+        >
+          Select All
+        </button>
+        <button
+          id="clear-all-btn"
+          type="button"
+          class="rounded-md border border-border-subtle/30 px-3 py-1.5 font-mono text-xs text-slate-400 hover:text-slate-200 transition cursor-pointer"
+        >
+          Clear
+        </button>
+      </div>
+      <div id="selection-count" class="font-mono text-xs text-slate-400">
+        Selected: <span class="text-accent-cyan font-semibold">0</span> of {privateProjects.length}
+      </div>
+    </div>
+
+    <!-- Private Project Grid -->
+    <div class="grid gap-4 sm:grid-cols-2" id="vault-grid">
+      {privateProjects.map((project) => (
+        <label
+          class="vault-card group relative flex cursor-pointer flex-col justify-between rounded-xl border border-border-subtle/20 bg-bg-surface/30 p-5 transition hover:border-accent-cyan/40 has-[:checked]:border-accent-cyan has-[:checked]:bg-accent-cyan/5"
+        >
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <input
+                  type="checkbox"
+                  name="vault-project"
+                  value={project.name}
+                  class="vault-checkbox mt-0.5 h-4 w-4 rounded border-slate-600 bg-bg-dark text-accent-cyan focus:ring-accent-cyan focus:ring-offset-0 cursor-pointer"
+                />
+                <h2 class="font-mono text-sm font-bold text-slate-100 group-hover:text-accent-cyan transition-colors">
+                  {project.name}
+                </h2>
+              </div>
+              <span class="shrink-0 rounded-full border border-border-subtle/30 px-2.5 py-0.5 font-mono text-[11px] text-slate-400">
+                {project.language}
+              </span>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-slate-400">
+              {project.summary}
+            </p>
+          </div>
+          <div class="mt-4 flex items-center gap-1.5 font-mono text-[11px] text-slate-500">
+            <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <span>Private repository · Access by request</span>
+          </div>
+        </label>
+      ))}
+    </div>
+
+    <!-- Request Access Panel -->
+    <section class="mt-10 rounded-xl border border-border-subtle/20 bg-bg-surface/40 p-6" aria-label="Request access form">
+      <h2 class="text-lg font-bold text-slate-100">Request Access</h2>
+      <p class="mt-1 text-sm text-slate-400">
+        Select one or more projects above (or choose <span class="font-mono text-slate-200">Select All</span>), add your details, and send your request.
+      </p>
+
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <div>
+          <label for="req-name" class="block font-mono text-xs text-slate-400 mb-1.5">Your Name</label>
+          <input
+            id="req-name"
+            type="text"
+            placeholder="Jane Doe"
+            class="w-full rounded-lg border border-border-subtle/30 bg-bg-dark/80 px-3.5 py-2 text-sm text-slate-100 placeholder:text-slate-600 focus:border-accent-cyan focus:outline-none"
+          />
+        </div>
+        <div>
+          <label for="req-github" class="block font-mono text-xs text-slate-400 mb-1.5">GitHub Username (optional)</label>
+          <input
+            id="req-github"
+            type="text"
+            placeholder="@username"
+            class="w-full rounded-lg border border-border-subtle/30 bg-bg-dark/80 px-3.5 py-2 text-sm text-slate-100 placeholder:text-slate-600 focus:border-accent-cyan focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <label for="req-reason" class="block font-mono text-xs text-slate-400 mb-1.5">Purpose / Context</label>
+        <textarea
+          id="req-reason"
+          rows="3"
+          placeholder="e.g., Technical interview review, collaboration, or architecture walkthrough."
+          class="w-full rounded-lg border border-border-subtle/30 bg-bg-dark/80 px-3.5 py-2 text-sm text-slate-100 placeholder:text-slate-600 focus:border-accent-cyan focus:outline-none"
+        ></textarea>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <a
+          id="request-email-btn"
+          href="mailto:zanoroosc@gmail.com?subject=Private%20Vault%20Access%20Request"
+          class="inline-flex items-center gap-2 rounded-lg border border-accent-cyan/40 bg-accent-cyan/15 px-5 py-2.5 font-mono text-xs font-semibold text-accent-cyan hover:bg-accent-cyan/25 transition"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span>Send Access Request via Email</span>
+        </a>
+
+        <button
+          id="copy-request-btn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-lg border border-border-subtle/30 bg-bg-dark/60 px-4 py-2.5 font-mono text-xs text-slate-300 hover:border-accent-cyan/40 hover:text-accent-cyan transition cursor-pointer"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          <span id="copy-request-label">Copy Request Details</span>
+        </button>
+      </div>
+      <p id="vault-hint" class="mt-3 text-xs font-mono text-slate-500">
+        No projects selected yet — pick one or click Select All above.
+      </p>
+    </section>
+
+    <div class="mt-16">
+      <Footer />
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  function initVault() {
+    const checkboxes = Array.from(document.querySelectorAll<HTMLInputElement>('.vault-checkbox'));
+    const selectAllBtn = document.getElementById('select-all-btn');
+    const clearAllBtn = document.getElementById('clear-all-btn');
+    const countEl = document.getElementById('selection-count');
+    const hintEl = document.getElementById('vault-hint');
+    const emailBtn = document.getElementById('request-email-btn') as HTMLAnchorElement | null;
+    const copyBtn = document.getElementById('copy-request-btn');
+    const copyLabel = document.getElementById('copy-request-label');
+    const nameInput = document.getElementById('req-name') as HTMLInputElement | null;
+    const githubInput = document.getElementById('req-github') as HTMLInputElement | null;
+    const reasonInput = document.getElementById('req-reason') as HTMLTextAreaElement | null;
+
+    if (!checkboxes.length) return;
+
+    function getSelected(): string[] {
+      return checkboxes.filter((cb) => cb.checked).map((cb) => cb.value);
+    }
+
+    function buildMessage(): { subject: string; body: string; selected: string[] } {
+      const selected = getSelected();
+      const allSelected = selected.length === checkboxes.length;
+      const scope = allSelected
+        ? `ALL Private Vault projects (${selected.length})`
+        : selected.length > 0
+          ? selected.join(', ')
+          : '(none selected yet)';
+
+      const subject = allSelected
+        ? 'Private Vault Access Request — All Projects'
+        : selected.length > 0
+          ? `Private Vault Access Request — ${selected.slice(0, 3).join(', ')}${selected.length > 3 ? ` (+${selected.length - 3} more)` : ''}`
+          : 'Private Vault Access Request';
+
+      const name = nameInput?.value.trim() || 'Not provided';
+      const gh = githubInput?.value.trim() || 'Not provided';
+      const reason = reasonInput?.value.trim() || 'Not provided';
+
+      const body = [
+        'Hi Roosc,',
+        '',
+        'I would like to request access to the following private repository/projects:',
+        `Projects: ${scope}`,
+        '',
+        `Name: ${name}`,
+        `GitHub Username: ${gh}`,
+        `Context / Reason: ${reason}`,
+      ].join('\n');
+
+      return { subject, body, selected };
+    }
+
+    function syncUI() {
+      const { subject, body, selected } = buildMessage();
+      if (countEl) {
+        countEl.innerHTML = `Selected: <span class="text-accent-cyan font-semibold">${selected.length}</span> of ${checkboxes.length}`;
+      }
+      if (hintEl) {
+        hintEl.textContent =
+          selected.length === 0
+            ? 'No projects selected yet — pick one or click Select All above.'
+            : selected.length === checkboxes.length
+              ? `All ${checkboxes.length} private projects selected.`
+              : `Ready to request access for: ${selected.join(', ')}`;
+      }
+      if (emailBtn) {
+        emailBtn.href = `mailto:zanoroosc@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      }
+    }
+
+    checkboxes.forEach((cb) => cb.addEventListener('change', syncUI));
+    [nameInput, githubInput, reasonInput].forEach((el) => el?.addEventListener('input', syncUI));
+
+    selectAllBtn?.addEventListener('click', () => {
+      checkboxes.forEach((cb) => {
+        cb.checked = true;
+      });
+      syncUI();
+    });
+
+    clearAllBtn?.addEventListener('click', () => {
+      checkboxes.forEach((cb) => {
+        cb.checked = false;
+      });
+      syncUI();
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      const { subject, body } = buildMessage();
+      try {
+        await navigator.clipboard.writeText(`To: zanoroosc@gmail.com\nSubject: ${subject}\n\n${body}`);
+        if (copyLabel) {
+          copyLabel.textContent = 'Copied!';
+          setTimeout(() => {
+            copyLabel.textContent = 'Copy Request Details';
+          }, 2000);
+        }
+      } catch {
+        // Clipboard unavailable
+      }
+    });
+
+    syncUI();
+  }
+
+  initVault();
+  document.addEventListener('astro:after-swap', initVault);
+</script>
