@@ -5,71 +5,71 @@ import { withBase } from '../lib/url';
 
 const privateProjects = [
   {
-    id: 'Sac',
-    name: 'Sac',
+    id: 'SAC',
+    name: 'SAC',
     language: 'Python',
-    summary: 'Deterministic chess game review and turning-point analysis tool. Validates PGN records and surfaces key evaluation swings.',
+    summary: 'A private analysis tool for reviewing sequential decisions and spotting turning points.',
   },
   {
-    id: 'collectors-marketplace-sniper',
-    name: 'collectors-marketplace-sniper',
+    id: 'CMS',
+    name: 'CMS',
     language: 'Python',
-    summary: 'Local-first collector marketplace watcher that polls public feeds and filters listings by custom rules. Deduplicates matches in SQLite before sending alerts.',
+    summary: 'A local background watcher that filters feeds and alerts on matching entries.',
   },
   {
-    id: 'ai-cliche-highlighter',
-    name: 'ai-cliche-highlighter',
+    id: 'ACH',
+    name: 'ACH',
     language: 'JavaScript',
-    summary: 'Lightweight Manifest V3 browser extension that highlights overused AI and corporate cliches in editable fields. Offers one-click plain-language replacements.',
+    summary: 'A lightweight browser extension for flagging repetitive phrasing while writing.',
   },
   {
-    id: 'data-processing-api',
-    name: 'data-processing-api',
+    id: 'DPA',
+    name: 'DPA',
     language: 'Python',
-    summary: 'Backend service for validating, cleaning, and normalizing structured datasets. Built to keep repetitive ingestion pipelines predictable.',
+    summary: 'A backend service for cleaning and shaping structured inputs.',
   },
   {
-    id: 'shopify-inventory-alerts',
-    name: 'shopify-inventory-alerts',
+    id: 'SIA',
+    name: 'SIA',
     language: 'TypeScript',
-    summary: 'Automated inventory threshold monitor for storefront operations. Flags low-stock items early so restocks can be planned ahead of time.',
+    summary: 'An automated threshold monitor that sends early alerts on inventory changes.',
   },
   {
-    id: 'browser-productivity-extension',
-    name: 'browser-productivity-extension',
+    id: 'BPE',
+    name: 'BPE',
     language: 'TypeScript',
-    summary: 'Browser extension designed to reduce tab clutter during research sessions. Keeps active workspaces lightweight and easy to resume.',
+    summary: 'A browser extension built to keep active sessions and tabs organized.',
   },
   {
-    id: 'csv-cleaner-pro',
-    name: 'csv-cleaner-pro',
+    id: 'CCP',
+    name: 'CCP',
     language: 'Python',
-    summary: 'Utility for sanitizing malformed CSV exports and normalizing inconsistent columns. Catches encoding and delimiter edge cases before import.',
+    summary: 'A small utility for tidying up inconsistent tabular exports.',
   },
   {
-    id: 'website-change-monitor',
-    name: 'website-change-monitor',
+    id: 'WCM',
+    name: 'WCM',
     language: 'TypeScript',
-    summary: 'Scheduled page-diff monitor that tracks meaningful content updates across target pages. Filters out noisy layout shifts to reduce false alerts.',
+    summary: 'A scheduled checker that watches for meaningful updates across target pages.',
   },
   {
-    id: 'business-automation-kit',
-    name: 'business-automation-kit',
+    id: 'BAK',
+    name: 'BAK',
     language: 'JavaScript',
-    summary: 'Set of small workflow scripts that automate repetitive operational and reporting tasks. Built to replace manual copy-paste routines.',
+    summary: 'A set of small scripts for automating repetitive day-to-day tasks.',
   },
   {
-    id: 'pdf-to-docx',
-    name: 'pdf-to-docx',
+    id: 'PTD',
+    name: 'PTD',
     language: 'TypeScript',
-    summary: 'Document conversion utility focused on turning PDF files into editable Word documents while preserving basic structure.',
+    summary: 'A document utility for converting static files into editable formats.',
   },
 ];
 ---
 
 <BaseLayout
   title="Private Vault | Roosc Zaño"
-  description="Request access to private repositories and internal engineering build logs."
+  description="Ask for access to private projects and notes."
 >
   <div class="mx-auto max-w-4xl py-12 lg:py-20">
     <div class="mb-10 flex flex-wrap items-center justify-between gap-4">
@@ -85,13 +85,13 @@ const privateProjects = [
     <header class="mb-10 border-b border-border-subtle/20 pb-8">
       <div class="inline-flex items-center gap-2 rounded-full border border-border-subtle/30 bg-bg-surface/40 px-3 py-1 font-mono text-xs text-slate-300 mb-4">
         <svg class="h-3.5 w-3.5 text-accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-        <span>Gated Repositories</span>
+        <span>Private Projects</span>
       </div>
       <h1 class="text-3xl font-bold tracking-tight text-slate-100 sm:text-4xl">
         Private Vault
       </h1>
       <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-400">
-        My public wiki covers open-source repositories only. The projects below live in private repositories—select any combination (or all) to request read access or a private walkthrough.
+        My public wiki only covers open-source work. The projects below are private — pick any you're interested in (or all of them) and send a request to view them.
       </p>
     </header>
 
@@ -147,7 +147,7 @@ const privateProjects = [
           </div>
           <div class="mt-4 flex items-center gap-1.5 font-mono text-[11px] text-slate-500">
             <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-            <span>Private repository · Access by request</span>
+            <span>Private · Ask for access</span>
           </div>
         </label>
       ))}
@@ -166,7 +166,7 @@ const privateProjects = [
           <input
             id="req-name"
             type="text"
-            placeholder="Jane Doe"
+            placeholder="name"
             class="w-full rounded-lg border border-border-subtle/30 bg-bg-dark/80 px-3.5 py-2 text-sm text-slate-100 placeholder:text-slate-600 focus:border-accent-cyan focus:outline-none"
           />
         </div>
@@ -182,24 +182,24 @@ const privateProjects = [
       </div>
 
       <div class="mt-4">
-        <label for="req-reason" class="block font-mono text-xs text-slate-400 mb-1.5">Purpose / Context</label>
+        <label for="req-reason" class="block font-mono text-xs text-slate-400 mb-1.5">Why you're interested (optional)</label>
         <textarea
           id="req-reason"
           rows="3"
-          placeholder="e.g., Technical interview review, collaboration, or architecture walkthrough."
+          placeholder="e.g., Just curious, reviewing for a role, or interested in collaborating."
           class="w-full rounded-lg border border-border-subtle/30 bg-bg-dark/80 px-3.5 py-2 text-sm text-slate-100 placeholder:text-slate-600 focus:border-accent-cyan focus:outline-none"
         ></textarea>
       </div>
 
       <div class="mt-5 flex flex-wrap items-center gap-3">
-        <a
+        <button
           id="request-email-btn"
-          href="mailto:zanoroosc@gmail.com?subject=Private%20Vault%20Access%20Request"
-          class="inline-flex items-center gap-2 rounded-lg border border-accent-cyan/40 bg-accent-cyan/15 px-5 py-2.5 font-mono text-xs font-semibold text-accent-cyan hover:bg-accent-cyan/25 transition"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-lg border border-accent-cyan/40 bg-accent-cyan/15 px-5 py-2.5 font-mono text-xs font-semibold text-accent-cyan hover:bg-accent-cyan/25 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-          <span>Send Access Request via Email</span>
-        </a>
+          <span id="request-email-label">Send Access Request</span>
+        </button>
 
         <button
           id="copy-request-btn"
@@ -228,7 +228,8 @@ const privateProjects = [
     const clearAllBtn = document.getElementById('clear-all-btn');
     const countEl = document.getElementById('selection-count');
     const hintEl = document.getElementById('vault-hint');
-    const emailBtn = document.getElementById('request-email-btn') as HTMLAnchorElement | null;
+    const emailBtn = document.getElementById('request-email-btn') as HTMLButtonElement | null;
+    const emailLabel = document.getElementById('request-email-label');
     const copyBtn = document.getElementById('copy-request-btn');
     const copyLabel = document.getElementById('copy-request-label');
     const nameInput = document.getElementById('req-name') as HTMLInputElement | null;
@@ -236,6 +237,49 @@ const privateProjects = [
     const reasonInput = document.getElementById('req-reason') as HTMLTextAreaElement | null;
 
     if (!checkboxes.length) return;
+
+    const COOLDOWN_MS = 60_000;
+    const WINDOW_MS = 3_600_000;
+    const MAX_PER_WINDOW = 3;
+    const STORAGE_KEY = 'vault_email_request_timestamps';
+
+    function getRecentTimestamps(): number[] {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed: number[] = raw ? JSON.parse(raw) : [];
+        const cutoff = Date.now() - WINDOW_MS;
+        return Array.isArray(parsed) ? parsed.filter((t) => typeof t === 'number' && t > cutoff) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function getRateLimitStatus(): { blocked: boolean; message: string } {
+      const now = Date.now();
+      const recent = getRecentTimestamps();
+      if (recent.length > 0) {
+        const sinceLast = now - recent[recent.length - 1];
+        if (sinceLast < COOLDOWN_MS) {
+          const secs = Math.ceil((COOLDOWN_MS - sinceLast) / 1000);
+          return { blocked: true, message: `Please wait ${secs}s before sending another email request.` };
+        }
+      }
+      if (recent.length >= MAX_PER_WINDOW) {
+        const waitMins = Math.ceil((recent[0] + WINDOW_MS - now) / 60_000);
+        return { blocked: true, message: `Request limit reached (${MAX_PER_WINDOW}/hour). Try again in ~${waitMins}m.` };
+      }
+      return { blocked: false, message: '' };
+    }
+
+    function recordRequest() {
+      const recent = getRecentTimestamps();
+      recent.push(Date.now());
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(recent));
+      } catch {
+        // Storage unavailable
+      }
+    }
 
     function getSelected(): string[] {
       return checkboxes.filter((cb) => cb.checked).map((cb) => cb.value);
@@ -268,29 +312,103 @@ const privateProjects = [
         '',
         `Name: ${name}`,
         `GitHub Username: ${gh}`,
-        `Context / Reason: ${reason}`,
+        `Note: ${reason}`,
       ].join('\n');
 
       return { subject, body, selected };
     }
 
     function syncUI() {
-      const { subject, body, selected } = buildMessage();
+      const { selected } = buildMessage();
+      const limit = getRateLimitStatus();
+
       if (countEl) {
         countEl.innerHTML = `Selected: <span class="text-accent-cyan font-semibold">${selected.length}</span> of ${checkboxes.length}`;
       }
       if (hintEl) {
-        hintEl.textContent =
-          selected.length === 0
-            ? 'No projects selected yet — pick one or click Select All above.'
-            : selected.length === checkboxes.length
-              ? `All ${checkboxes.length} private projects selected.`
-              : `Ready to request access for: ${selected.join(', ')}`;
+        if (limit.blocked) {
+          hintEl.textContent = limit.message;
+        } else {
+          hintEl.textContent =
+            selected.length === 0
+              ? 'No projects selected yet — pick one or click Select All above.'
+              : selected.length === checkboxes.length
+                ? `All ${checkboxes.length} private projects selected.`
+                : `Ready to request access for: ${selected.join(', ')}`;
+        }
       }
       if (emailBtn) {
-        emailBtn.href = `mailto:zanoroosc@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        const disabled = limit.blocked || selected.length === 0;
+        emailBtn.disabled = disabled;
       }
     }
+
+    emailBtn?.addEventListener('click', async () => {
+      const { subject, selected } = buildMessage();
+      if (selected.length === 0) {
+        if (hintEl) hintEl.textContent = 'Pick at least one project (or Select All) first.';
+        return;
+      }
+
+      const limit = getRateLimitStatus();
+      if (limit.blocked) {
+        syncUI();
+        return;
+      }
+
+      if (emailBtn) emailBtn.disabled = true;
+      if (emailLabel) emailLabel.textContent = 'Sending...';
+      if (hintEl) hintEl.textContent = 'Sending request directly to Roosc...';
+
+      const allSelected = selected.length === checkboxes.length;
+      const scope = allSelected ? `ALL (${selected.length} projects)` : selected.join(', ');
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/zanoroosc@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: nameInput?.value.trim() || 'Not provided',
+            github_username: githubInput?.value.trim() || 'Not provided',
+            projects: scope,
+            note: reasonInput?.value.trim() || 'Not provided',
+            _subject: subject,
+            _template: 'table',
+            _captcha: 'false',
+          }),
+        });
+
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || data.success === false || data.success === 'false') {
+          throw new Error(data.message || `HTTP ${response.status}`);
+        }
+
+        recordRequest();
+        if (emailLabel) emailLabel.textContent = 'Request Sent';
+        if (hintEl) hintEl.textContent = 'Request sent directly to Roosc!';
+        const timer = setInterval(() => {
+          if (!getRateLimitStatus().blocked) {
+            clearInterval(timer);
+            if (emailLabel) emailLabel.textContent = 'Send Access Request';
+            syncUI();
+          } else {
+            syncUI();
+          }
+        }, 1000);
+      } catch (err) {
+        if (emailLabel) emailLabel.textContent = 'Send Access Request';
+        if (emailBtn) emailBtn.disabled = false;
+        if (hintEl) {
+          const msg = err instanceof Error && err.message && !err.message.startsWith('HTTP ')
+            ? err.message
+            : 'Could not send right now — use "Copy Request Details" and email zanoroosc@gmail.com.';
+          hintEl.textContent = msg;
+        }
+      }
+    });
 
     checkboxes.forEach((cb) => cb.addEventListener('change', syncUI));
     [nameInput, githubInput, reasonInput].forEach((el) => el?.addEventListener('input', syncUI));
