@@ -14,8 +14,8 @@ const {
 } = Astro.props;
 
 const personDescription = 'Roosc Zaño is a backend-focused BS Information Technology student at Manuel S. Enverga University Foundation in Lucena, Philippines, building REST APIs and web and mobile applications with Django REST Framework and ASP.NET Core.';
-const siteRoot = new URL(withBase('/'), Astro.site ?? 'https://ur1el0.github.io').href;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://ur1el0.github.io');
+const siteRoot = new URL(withBase('/'), Astro.site ?? 'https://roosc-zano.vercel.app').href;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://roosc-zano.vercel.app');
 
 const personSchema = JSON.stringify({
   '@context': 'https://schema.org',
@@ -23,7 +23,7 @@ const personSchema = JSON.stringify({
   '@id': `${siteRoot}#person`,
   name: 'Roosc Zaño',
   url: siteRoot,
-  image: new URL(withBase('/assets/hero/profile.jpg'), Astro.site ?? 'https://ur1el0.github.io').href,
+  image: new URL(withBase('/assets/hero/profile.jpg'), Astro.site ?? 'https://roosc-zano.vercel.app').href,
   jobTitle: 'Software Developer Intern',
   affiliation: {
     '@type': 'EducationalOrganization',
