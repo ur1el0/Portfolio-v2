@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { withBase } from '../lib/url';
 
 export const GET: APIRoute = async ({ site }) => {
   if (!site) {
@@ -7,7 +8,10 @@ export const GET: APIRoute = async ({ site }) => {
   }
 
   const projects = await getCollection('projects');
-  const paths = ['/', ...projects.map((project) => `/projects/${project.id}`)];
+  const paths = [
+    withBase('/'),
+    ...projects.map((project) => withBase(`/projects/${project.id}`)),
+  ];
   const entries = paths
     .map((path) => `  <url><loc>${new URL(path, site).href}</loc></url>`)
     .join('\n');

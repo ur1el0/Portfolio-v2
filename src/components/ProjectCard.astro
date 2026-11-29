@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../lib/url';
+
 interface Props {
   title: string;
   summary: string;
@@ -22,9 +24,9 @@ const { title, summary, period, role, techStack, githubUrl, liveUrl, slug, image
   <!-- Left Column: App Screenshot Thumbnail & Metadata -->
   <div class="z-10 mb-3 sm:mb-0 sm:col-span-3">
     {image && (
-      <a href={`/projects/${slug}`} class="block overflow-hidden rounded-lg border border-border-subtle/30 bg-bg-surface/50 shadow-sm transition duration-300 group-hover:border-accent-cyan/40 mb-3">
+      <a href={withBase(`/projects/${slug}`)} class="block overflow-hidden rounded-lg border border-border-subtle/30 bg-bg-surface/50 shadow-sm transition duration-300 group-hover:border-accent-cyan/40 mb-3">
         <img
-          src={image}
+          src={withBase(image)}
           alt={`${title} preview thumbnail`}
           class="aspect-video w-full object-cover object-top transition duration-300 group-hover:scale-105"
           loading="lazy"
@@ -41,7 +43,7 @@ const { title, summary, period, role, techStack, githubUrl, liveUrl, slug, image
   <div class="z-10 sm:col-span-5">
     <h3 class="font-medium leading-snug text-slate-200">
       <div>
-        <a href={`/projects/${slug}`} class="inline-flex items-baseline font-bold leading-tight text-slate-100 hover:text-accent-cyan focus-visible:text-accent-cyan group/link text-xl sm:text-2xl">
+        <a href={withBase(`/projects/${slug}`)} class="inline-flex items-baseline font-bold leading-tight text-slate-100 hover:text-accent-cyan focus-visible:text-accent-cyan group/link text-xl sm:text-2xl">
           <span class="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block"></span>
           <span>{title}</span>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="inline-block h-5 w-5 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 group-focus-visible/link:-translate-y-1 group-focus-visible/link:translate-x-1 motion-reduce:transition-none ml-1.5 text-slate-400 group-hover/link:text-accent-cyan" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-8a.75.75 0 00-.75-.75h-8a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd"></path></svg>
@@ -75,7 +77,7 @@ const { title, summary, period, role, techStack, githubUrl, liveUrl, slug, image
 
     <!-- Quick Links -->
     <div class="mt-4 flex flex-wrap items-center gap-4 text-xs font-mono text-slate-300 font-medium">
-      <a href={`/projects/${slug}`} class="relative z-10 flex items-center gap-1 hover:text-accent-cyan transition-colors text-slate-200">
+      <a href={withBase(`/projects/${slug}`)} class="relative z-10 flex items-center gap-1 hover:text-accent-cyan transition-colors text-slate-200">
         <span>View case study</span>
         <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
       </a>

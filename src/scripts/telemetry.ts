@@ -7,6 +7,9 @@
 function initTelemetry(): void {
   if (typeof window === 'undefined') return;
 
+  // Skip serverless telemetry on static hosts like GitHub Pages
+  if (window.location.hostname.endsWith('github.io')) return;
+
   // 1. Guard: Respect Do Not Track (DNT) and ignore automated bot traffic
   const dnt = navigator.doNotTrack || (window as any).doNotTrack || (navigator as any).msDoNotTrack;
   if (dnt === '1' || dnt === 'yes') return;

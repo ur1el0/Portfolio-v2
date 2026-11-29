@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
+import { withBase } from '../lib/url';
 
 interface Props {
   title?: string;
@@ -8,21 +9,22 @@ interface Props {
 }
 
 const {
-  title = 'Roosc Zaño | Software Developer Intern',
+  title = 'Roosc Zaño | Full Stack Developer',
   description = 'Roosc Zaño is a backend-focused BSIT student in Lucena, Philippines, building REST APIs and web and mobile applications with Django REST Framework and ASP.NET Core.',
 } = Astro.props;
 
 const personDescription = 'Roosc Zaño is a backend-focused BS Information Technology student at Manuel S. Enverga University Foundation in Lucena, Philippines, building REST APIs and web and mobile applications with Django REST Framework and ASP.NET Core.';
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const siteRoot = new URL(withBase('/'), Astro.site ?? 'https://roosc-zano.vercel.app').href;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://roosc-zano.vercel.app');
 
 const personSchema = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Person',
-  '@id': 'https://roosc-zano.vercel.app/#person',
+  '@id': `${siteRoot}#person`,
   name: 'Roosc Zaño',
-  url: 'https://roosc-zano.vercel.app/',
-  image: 'https://roosc-zano.vercel.app/assets/hero/profile.jpg',
-  jobTitle: 'Software Developer Intern',
+  url: siteRoot,
+  image: new URL(withBase('/assets/hero/profile.jpg'), Astro.site ?? 'https://roosc-zano.vercel.app').href,
+  jobTitle: 'Full Stack Developer',
   affiliation: {
     '@type': 'EducationalOrganization',
     name: 'Manuel S. Enverga University Foundation',
@@ -66,7 +68,7 @@ const personSchema = JSON.stringify({
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="icon" type="image/png" href={withBase('/assets/favicon.png')} />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonicalURL.href} />
 
