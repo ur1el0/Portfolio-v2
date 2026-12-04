@@ -10,6 +10,18 @@ import { withBase } from '../lib/url';
 const projects = await getCollection('projects');
 const sortedProjects = projects.sort((a, b) => a.data.order - b.data.order);
 
+const experiences = [
+  {
+    role: 'Software Developer Intern',
+    team: 'BCI (Build & Continuous Integration)',
+    company: 'Open iT',
+    companyUrl: 'https://openit.com',
+    employmentType: 'Internship',
+    period: 'Dec 2026 – Present',
+    location: 'Lucena, Calabarzon, Philippines · Hybrid',
+  },
+];
+
 const awardsAndParticipations = [
   {
     title: 'Top Performer — Applied Full Stack and Data Science Bootcamp',
@@ -121,6 +133,43 @@ const credentialGroups = [
             In private repositories, I actively build end-to-end systems with AI across automation and monitoring pipelines, browser extensions, data utilities, and full-stack web applications to explore new problem spaces, practice security hardening, and test where agentic workflows thrive versus where tighter human oversight is required.
           </p>
         </div>
+      </section>
+
+      <!-- Experience -->
+      <section id="experience" class="mb-16 scroll-mt-16 md:mb-24 lg:mb-32 lg:scroll-mt-24" aria-label="Experience">
+        <div class="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-bg-dark/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-0 lg:w-auto lg:opacity-0">
+          <h2 class="text-sm font-mono font-bold uppercase tracking-widest text-slate-200">Experience</h2>
+        </div>
+
+        <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 mb-6">Experience</h3>
+        <ul class="space-y-4">
+          {experiences.map((exp) => (
+            <li class="rounded-lg border border-border-subtle/10 bg-bg-surface/30 p-5 transition-colors hover:border-accent-cyan/30">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="text-base font-medium text-slate-200">
+                  {exp.role} ·{' '}
+                  {exp.companyUrl ? (
+                    <a
+                      href={exp.companyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-accent-cyan underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan"
+                    >
+                      {exp.company}
+                    </a>
+                  ) : (
+                    <span class="text-accent-cyan">{exp.company}</span>
+                  )}
+                </h4>
+                <span class="text-xs font-mono text-slate-500">{exp.period}</span>
+              </div>
+              <p class="mt-1 text-sm font-mono text-slate-300">{exp.team}</p>
+              <p class="mt-2 text-xs text-slate-500">
+                {exp.employmentType} · {exp.location}
+              </p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <!-- Projects -->
