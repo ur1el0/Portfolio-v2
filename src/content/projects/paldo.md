@@ -2,7 +2,7 @@
 title: "Paldo"
 summary: "A scholarship portal for eligibility checks, applications, document uploads, and review tracking."
 featured: true
-order: 3
+order: 4
 role: "Backend Contributor"
 period: "2026"
 image: "/assets/projects/paldo.png"
