@@ -2,7 +2,7 @@
 title: "Scrib"
 summary: "A multiplayer word game with timed 4×4 dice rounds and server-validated scoring."
 featured: true
-order: 2
+order: 3
 role: "Personal Project"
 period: "August - September 2026"
 image: "/assets/projects/scrib.png"
