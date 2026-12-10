@@ -4,7 +4,7 @@ summary: "An offline-first reading and community writing platform across iOS, An
 featured: true
 order: 2
 role: "Personal Project"
-period: "Sept - Nov 2026"
+period: "Sept 2026 - Present"
 image: "/assets/projects/fable.png"
 techStack: ["FastAPI", "SwiftUI", "Kotlin (Jetpack Compose)", "React / TypeScript PWA", "Python", "PostgreSQL / SQLite"]
 githubUrl: "https://github.com/ur1el0/Fable-IOS"
